@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>We’ll Be Back Soon 💗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Caveat+Brush&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --neon: #ff3fa4;
+      --neon-soft: rgba(255, 63, 164, .55);
+      --bg-top: #07020c;
+      --bg-bottom: #2a0a2e;
+      --text: #ffffff;
+      --sub: #f1d3e6;
+      --glass: rgba(255, 255, 255, .04);
+      --cloud: rgba(170, 60, 160, .55);
+      --plant: #12040f;
+      --stars: 1;
+    }
+    [data-theme="day"] {
+      --neon: #e63b7a;
+      --neon-soft: rgba(230, 59, 122, .45);
+      --bg-top: #ffe9f2;
+      --bg-bottom: #ffb3d1;
+      --text: #6e1740;
+      --sub: #8a2a58;
+      --glass: rgba(255, 255, 255, .6);
+      --cloud: rgba(255, 255, 255, .75);
+      --plant: #c75a8c;
+      --stars: 0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { height: 100%; }
+    body {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: safe center;
+      text-align: center;
+      padding: 18px 16px 60px;
+      overflow-x: hidden;
+      overflow-y: auto;
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      transition: background .6s, color .6s;
+    }
+
+    /* ---------- background ---------- */
+    .bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .star {
+      position: absolute;
+      width: 2px; height: 2px;
+      border-radius: 50%;
+      background: #fff;
+      opacity: calc(var(--stars) * .8);
+      animation: twinkle 3s ease-in-out infinite;
+    }
+    .cloud {
+      position: absolute;
+      width: 46vw; height: 30vh;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, var(--cloud), transparent);
+      filter: blur(22px);
+      opacity: .7;
+    }
+    .cloud.l { left: -14vw; top: 22vh; }
+    .cloud.r { right: -14vw; top: 14vh; }
+    .water {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 14vh;
+      background: linear-gradient(180deg, transparent, var(--neon-soft));
+      opacity: .35;
+    }
+    .plants { position: absolute; bottom: 0; width: min(38vw, 360px); height: 34vh; fill: var(--plant); }
+    .plants.l { left: 0; }
+    .plants.r { right: 0; transform: scaleX(-1); }
+
+    .fh {
+      position: fixed;
+      bottom: -40px;
+      z-index: 1;
+      color: var(--neon);
+      text-shadow: 0 0 8px var(--neon), 0 0 18px var(--neon-soft);
+      animation: floatUp linear infinite;
+      pointer-events: none;
+    }
+
+    /* ---------- content ---------- */
+    .wrap { position: relative; z-index: 2; width: 100%; max-width: 760px; }
+
+    .cat-svg {
+      width: min(280px, 64vw, 36vh);
+      height: auto;
+      filter: drop-shadow(0 0 7px var(--neon)) drop-shadow(0 0 20px var(--neon-soft));
+      animation: bob 4s ease-in-out infinite;
+    }
+    .breath { transform-origin: 160px 140px; animation: breathe 3.2s ease-in-out infinite; }
+
+    h1 {
+      margin-top: 4px;
+      font-weight: 800;
+      font-size: clamp(30px, min(9vw, 9vh), 70px);
+      line-height: 1;
+      letter-spacing: -1px;
+      text-shadow: 0 0 22px var(--neon-soft);
+    }
+    .soon {
+      display: inline-block;
+      margin-top: 2px;
+      font-family: "Caveat Brush", "Dancing Script", cursive;
+      font-size: clamp(46px, min(14vw, 12vh), 100px);
+      line-height: 1;
+      color: var(--neon);
+      transform: rotate(-4deg);
+      text-shadow: 0 0 12px var(--neon), 0 0 30px var(--neon-soft);
+    }
+    .sub {
+      margin: 10px auto 0;
+      max-width: 520px;
+      font-size: clamp(14px, 3.6vw, 17px);
+      line-height: 1.7;
+      color: var(--sub);
+    }
+
+    .count {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(4px, 1.6vw, 12px);
+      margin-top: 20px;
+    }
+    .box {
+      width: clamp(66px, 20vw, 130px);
+      padding: clamp(10px, 2.4vw, 18px) 4px clamp(8px, 2vw, 14px);
+      border-radius: 20px;
+      border: 1.5px solid var(--neon);
+      background: var(--glass);
+      box-shadow: 0 0 16px var(--neon-soft), inset 0 0 18px rgba(255, 63, 164, .12);
+      backdrop-filter: blur(4px);
+    }
+    .box b {
+      display: block;
+      font-size: clamp(28px, 8vw, 52px);
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .box span {
+      display: inline-flex; align-items: center; gap: 5px;
+      margin-top: 4px;
+      font-size: clamp(8px, 2.3vw, 13px);
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      color: var(--sub);
+    }
+    .box svg { width: 1.25em; height: 1.25em; stroke: var(--neon); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dash { width: 8px; height: 2px; background: var(--neon); opacity: .8; border-radius: 2px; box-shadow: 0 0 8px var(--neon); }
+
+    .launch {
+      display: inline-flex; align-items: center; gap: 8px;
+      white-space: nowrap;
+      margin-top: 4px;
+      padding: 9px clamp(12px, 4vw, 22px);
+      border-radius: 999px;
+      border: 1.5px solid var(--neon);
+      background: var(--glass);
+      font-size: clamp(12px, 3.4vw, 15px);
+      box-shadow: 0 0 14px var(--neon-soft);
+    }
+    .launch strong { color: var(--neon); }
+    .line { display: flex; align-items: center; gap: 14px; justify-content: center; }
+    .line::before, .line::after { content: ""; height: 1px; width: clamp(8px, 10vw, 110px); background: linear-gradient(90deg, transparent, var(--neon)); }
+    .line::after { transform: scaleX(-1); }
+
+    .see {
+      margin-top: 16px;
+      font-family: "Dancing Script", cursive;
+      font-size: clamp(20px, 5vw, 28px);
+      color: var(--neon);
+      text-shadow: 0 0 10px var(--neon-soft);
+    }
+    .refresh {
+      margin-top: 14px;
+      padding: 9px 22px;
+      border-radius: 999px;
+      border: 1.5px solid var(--neon);
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      transition: .2s;
+    }
+    .refresh:hover { background: var(--neon); color: #fff; box-shadow: 0 0 18px var(--neon); }
+
+    .theme {
+      position: fixed; top: 14px; right: 14px; z-index: 5;
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid var(--neon);
+      background: var(--glass);
+      font-size: 19px;
+      cursor: pointer;
+      box-shadow: 0 0 12px var(--neon-soft);
+    }
+
+    @keyframes twinkle { 0%, 100% { opacity: .15; } 50% { opacity: calc(var(--stars) * 1); } }
+    @keyframes floatUp { to { transform: translateY(-112vh) rotate(18deg); opacity: 0; } }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="bg" id="bg">
+    <div class="cloud l"></div>
+    <div class="cloud r"></div>
+    <div class="water"></div>
+    <svg class="plants l" viewBox="0 0 300 260" preserveAspectRatio="none">
+      <path d="M0 260 L0 120 Q20 70 40 130 Q50 60 70 140 Q90 40 100 150 Q120 90 130 170 Q150 110 160 190 Q185 150 195 215 Q220 190 230 260 Z"/>
+      <path d="M0 260 Q30 150 60 260 Z M40 260 Q70 120 110 260 Z"/>
+    </svg>
+    <svg class="plants r" viewBox="0 0 300 260" preserveAspectRatio="none">
+      <path d="M0 260 L0 100 Q25 50 45 120 Q60 40 80 135 Q100 70 115 160 Q140 100 150 190 Q175 150 190 230 Q215 200 225 260 Z"/>
+      <path d="M0 260 Q35 130 70 260 Z M50 260 Q85 110 125 260 Z"/>
+    </svg>
+  </div>
+
+  <button class="theme" id="theme" aria-label="Theme badlo">🌙</button>
+
+  <main class="wrap">
+    <svg class="cat-svg" viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- glowing heart behind the cat -->
+      <path d="M240 128 C196 100 198 50 226 52 C236 53 242 60 244 66 C249 54 264 46 277 56 C294 70 280 104 240 128 Z"
+            fill="none" stroke="#ff3fa4" stroke-width="3" stroke-linecap="round"/>
+      <g class="breath">
+        <!-- crown -->
+        <path d="M134 40 L138 16 L148 30 L160 10 L172 30 L182 16 L186 40 Z"
+              fill="none" stroke="#ff9fd2" stroke-width="2.4" stroke-linejoin="round"/>
+        <!-- ears -->
+        <polygon points="104,66 100,28 138,52" fill="#8d5f93" stroke="#ff3fa4" stroke-width="2.4" stroke-linejoin="round"/>
+        <polygon points="216,66 220,28 182,52" fill="#8d5f93" stroke="#ff3fa4" stroke-width="2.4" stroke-linejoin="round"/>
+        <polygon points="109,58 107,38 126,52" fill="#ff7ec0"/>
+        <polygon points="211,58 213,38 194,52" fill="#ff7ec0"/>
+        <!-- head -->
+        <ellipse cx="160" cy="98" rx="62" ry="50" fill="#9a6a9f" stroke="#ff3fa4" stroke-width="2.6"/>
+        <path d="M144 52 q4 12 -2 20 M160 50 q0 12 0 22 M176 52 q-4 12 2 20" stroke="#6d4572" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <!-- eyes asleep -->
+        <path d="M128 100 q11 10 22 0" stroke="#2a0f2e" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M170 100 q11 10 22 0" stroke="#2a0f2e" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="124" cy="112" rx="8" ry="4.5" fill="#ff7ec0" opacity=".55"/>
+        <ellipse cx="196" cy="112" rx="8" ry="4.5" fill="#ff7ec0" opacity=".55"/>
+        <!-- nose + mouth -->
+        <path d="M155 108 h10 l-5 6 z" fill="#ff7ec0"/>
+        <path d="M160 114 q-4 7 -11 3 M160 114 q4 7 11 3" stroke="#2a0f2e" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- whiskers -->
+        <path d="M118 108 l-26 -4 M118 114 l-26 5 M202 108 l26 -4 M202 114 l26 5" stroke="#ffd6ec" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+      <!-- sign -->
+      <g transform="rotate(-2 160 170)">
+        <rect x="62" y="136" width="196" height="64" rx="7" fill="#170b1c" stroke="#ff3fa4" stroke-width="2.4"/>
+        <polygon points="62,136 84,136 62,158" fill="#ff3fa4" opacity=".75"/>
+        <polygon points="258,136 236,136 258,158" fill="#ff3fa4" opacity=".75"/>
+        <polygon points="62,200 84,200 62,178" fill="#ff3fa4" opacity=".75"/>
+        <polygon points="258,200 236,200 258,178" fill="#ff3fa4" opacity=".75"/>
+        <text x="160" y="164" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="15" fill="#fbe3f0">UNDER</text>
+        <text x="160" y="184" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="15" fill="#fbe3f0">MAINTENANCE</text>
+      </g>
+      <!-- paws -->
+      <ellipse cx="128" cy="138" rx="15" ry="10" fill="#b58bb9" stroke="#ff3fa4" stroke-width="2.2"/>
+      <ellipse cx="192" cy="136" rx="15" ry="10" fill="#b58bb9" stroke="#ff3fa4" stroke-width="2.2"/>
+      <path d="M122 140 v4 M129 141 v4 M186 138 v4 M193 139 v4" stroke="#6d4572" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+
+    <h1>WE’LL BE BACK</h1>
+    <div class="soon">Soon</div>
+
+    <p class="sub">Thora sa kaam chal raha hai taake aap ka experience aur bhi pyara ho jaye.<br>
+      Sabr ka shukriya! 💗</p>
+
+    <div class="count" id="count">
+      <div class="box"><b id="d">00</b>
+        <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Days</span></div>
+      <div class="dash"></div>
+      <div class="box"><b id="h">00</b>
+        <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hours</span></div>
+      <div class="dash"></div>
+      <div class="box"><b id="m">00</b>
+        <span><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6M12 2v3"/></svg>Minutes</span></div>
+      <div class="dash"></div>
+      <div class="box"><b id="s">00</b>
+        <span><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Seconds</span></div>
+    </div>
+
+    <div class="line" style="margin-top:18px">
+      <div class="launch">🚀 Expected Launch: <strong id="launch">—</strong></div>
+    </div>
+
+    <p class="see">See you soon! ♡</p>
+    <button class="refresh" onclick="location.reload()">Dobara check karo 🔄</button>
+  </main>
+
+  <script>
+    // ========== YAHAN APNI DATE AUR TIME LIKHEIN ==========
+    // Format: YYYY-MM-DDTHH:MM:SS+05:00   (+05:00 = Pakistan time)
+    var TARGET = "2026-12-10T20:00:00+05:00";
+    // ======================================================
+
+    var target = new Date(TARGET).getTime();
+    var $ = function (id) { return document.getElementById(id); };
+    var pad = function (n) { return n < 10 ? "0" + n : "" + n; };
+
+    function tick() {
+      var diff = target - Date.now();
+      if (isNaN(target) || diff <= 0) {
+        $("count").style.display = "none";
+        $("launch").textContent = "Hum wapas aa gaye! 🎉";
+        if (!isNaN(target)) { clearInterval(timer); setTimeout(function () { location.reload(); }, 5000); }
+        return;
+      }
+      var days = Math.floor(diff / 86400000);
+      $("d").textContent = pad(days);
+      $("h").textContent = pad(Math.floor(diff / 3600000) % 24);
+      $("m").textContent = pad(Math.floor(diff / 60000) % 60);
+      $("s").textContent = pad(Math.floor(diff / 1000) % 60);
+      $("launch").textContent = days >= 1 ? "In " + days + (days === 1 ? " Day" : " Days") : "Aaj hi! 💖";
+    }
+    var timer = setInterval(tick, 1000);
+    tick();
+
+    // stars
+    var bg = $("bg");
+    for (var i = 0; i < 70; i++) {
+      var s = document.createElement("div");
+      s.className = "star";
+      s.style.left = Math.random() * 100 + "%";
+      s.style.top = Math.random() * 70 + "%";
+      s.style.animationDelay = Math.random() * 3 + "s";
+      s.style.transform = "scale(" + (0.6 + Math.random() * 1.4) + ")";
+      bg.appendChild(s);
+    }
+
+    // floating neon hearts
+    var sym = ["♡", "♡", "♥", "✦", "♡"];
+    for (var j = 0; j < 16; j++) {
+      var h = document.createElement("div");
+      h.className = "fh";
+      h.textContent = sym[Math.floor(Math.random() * sym.length)];
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.fontSize = 14 + Math.random() * 24 + "px";
+      h.style.animationDuration = 9 + Math.random() * 10 + "s";
+      h.style.animationDelay = Math.random() * 10 + "s";
+      document.body.appendChild(h);
+    }
+
+    // night / day toggle
+    var root = document.documentElement, btn = $("theme");
+    function setTheme(t) {
+      root.setAttribute("data-theme", t);
+      btn.textContent = t === "night" ? "🌙" : "☀️";
+    }
+    try { setTheme(localStorage.getItem("mtheme") || "night"); } catch (e) { setTheme("night"); }
+    btn.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "night" ? "day" : "night";
+      setTheme(next);
+      try { localStorage.setItem("mtheme", next); } catch (e) {}
+    });
+  </script>
+</body>
+</html>
