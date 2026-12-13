@@ -1,376 +1,718 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="night">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>We’ll Be Back Soon 💗</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Caveat+Brush&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --neon: #ff3fa4;
-      --neon-soft: rgba(255, 63, 164, .55);
-      --bg-top: #07020c;
-      --bg-bottom: #2a0a2e;
-      --text: #ffffff;
-      --sub: #f1d3e6;
-      --glass: rgba(255, 255, 255, .04);
-      --cloud: rgba(170, 60, 160, .55);
-      --plant: #12040f;
-      --stars: 1;
-    }
-    [data-theme="day"] {
-      --neon: #e63b7a;
-      --neon-soft: rgba(230, 59, 122, .45);
-      --bg-top: #ffe9f2;
-      --bg-bottom: #ffb3d1;
-      --text: #6e1740;
-      --sub: #8a2a58;
-      --glass: rgba(255, 255, 255, .6);
-      --cloud: rgba(255, 255, 255, .75);
-      --plant: #c75a8c;
-      --stars: 0;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { height: 100%; }
-    body {
-      position: relative;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: safe center;
-      text-align: center;
-      padding: 18px 16px 60px;
-      overflow-x: hidden;
-      overflow-y: auto;
-      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
-      color: var(--text);
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
-      transition: background .6s, color .6s;
-    }
-
-    /* ---------- background ---------- */
-    .bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-    .star {
-      position: absolute;
-      width: 2px; height: 2px;
-      border-radius: 50%;
-      background: #fff;
-      opacity: calc(var(--stars) * .8);
-      animation: twinkle 3s ease-in-out infinite;
-    }
-    .cloud {
-      position: absolute;
-      width: 46vw; height: 30vh;
-      border-radius: 50%;
-      background: radial-gradient(closest-side, var(--cloud), transparent);
-      filter: blur(22px);
-      opacity: .7;
-    }
-    .cloud.l { left: -14vw; top: 22vh; }
-    .cloud.r { right: -14vw; top: 14vh; }
-    .water {
-      position: absolute; left: 0; right: 0; bottom: 0; height: 14vh;
-      background: linear-gradient(180deg, transparent, var(--neon-soft));
-      opacity: .35;
-    }
-    .plants { position: absolute; bottom: 0; width: min(38vw, 360px); height: 34vh; fill: var(--plant); }
-    .plants.l { left: 0; }
-    .plants.r { right: 0; transform: scaleX(-1); }
-
-    .fh {
-      position: fixed;
-      bottom: -40px;
-      z-index: 1;
-      color: var(--neon);
-      text-shadow: 0 0 8px var(--neon), 0 0 18px var(--neon-soft);
-      animation: floatUp linear infinite;
-      pointer-events: none;
-    }
-
-    /* ---------- content ---------- */
-    .wrap { position: relative; z-index: 2; width: 100%; max-width: 760px; }
-
-    .cat-svg {
-      width: min(280px, 64vw, 36vh);
-      height: auto;
-      filter: drop-shadow(0 0 7px var(--neon)) drop-shadow(0 0 20px var(--neon-soft));
-      animation: bob 4s ease-in-out infinite;
-    }
-    .breath { transform-origin: 160px 140px; animation: breathe 3.2s ease-in-out infinite; }
-
-    h1 {
-      margin-top: 4px;
-      font-weight: 800;
-      font-size: clamp(30px, min(9vw, 9vh), 70px);
-      line-height: 1;
-      letter-spacing: -1px;
-      text-shadow: 0 0 22px var(--neon-soft);
-    }
-    .soon {
-      display: inline-block;
-      margin-top: 2px;
-      font-family: "Caveat Brush", "Dancing Script", cursive;
-      font-size: clamp(46px, min(14vw, 12vh), 100px);
-      line-height: 1;
-      color: var(--neon);
-      transform: rotate(-4deg);
-      text-shadow: 0 0 12px var(--neon), 0 0 30px var(--neon-soft);
-    }
-    .sub {
-      margin: 10px auto 0;
-      max-width: 520px;
-      font-size: clamp(14px, 3.6vw, 17px);
-      line-height: 1.7;
-      color: var(--sub);
-    }
-
-    .count {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: clamp(4px, 1.6vw, 12px);
-      margin-top: 20px;
-    }
-    .box {
-      width: clamp(66px, 20vw, 130px);
-      padding: clamp(10px, 2.4vw, 18px) 4px clamp(8px, 2vw, 14px);
-      border-radius: 20px;
-      border: 1.5px solid var(--neon);
-      background: var(--glass);
-      box-shadow: 0 0 16px var(--neon-soft), inset 0 0 18px rgba(255, 63, 164, .12);
-      backdrop-filter: blur(4px);
-    }
-    .box b {
-      display: block;
-      font-size: clamp(28px, 8vw, 52px);
-      font-weight: 800;
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
-    }
-    .box span {
-      display: inline-flex; align-items: center; gap: 5px;
-      margin-top: 4px;
-      font-size: clamp(8px, 2.3vw, 13px);
-      letter-spacing: .6px;
-      text-transform: uppercase;
-      color: var(--sub);
-    }
-    .box svg { width: 1.25em; height: 1.25em; stroke: var(--neon); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .dash { width: 8px; height: 2px; background: var(--neon); opacity: .8; border-radius: 2px; box-shadow: 0 0 8px var(--neon); }
-
-    .launch {
-      display: inline-flex; align-items: center; gap: 8px;
-      white-space: nowrap;
-      margin-top: 4px;
-      padding: 9px clamp(12px, 4vw, 22px);
-      border-radius: 999px;
-      border: 1.5px solid var(--neon);
-      background: var(--glass);
-      font-size: clamp(12px, 3.4vw, 15px);
-      box-shadow: 0 0 14px var(--neon-soft);
-    }
-    .launch strong { color: var(--neon); }
-    .line { display: flex; align-items: center; gap: 14px; justify-content: center; }
-    .line::before, .line::after { content: ""; height: 1px; width: clamp(8px, 10vw, 110px); background: linear-gradient(90deg, transparent, var(--neon)); }
-    .line::after { transform: scaleX(-1); }
-
-    .see {
-      margin-top: 16px;
-      font-family: "Dancing Script", cursive;
-      font-size: clamp(20px, 5vw, 28px);
-      color: var(--neon);
-      text-shadow: 0 0 10px var(--neon-soft);
-    }
-    .refresh {
-      margin-top: 14px;
-      padding: 9px 22px;
-      border-radius: 999px;
-      border: 1.5px solid var(--neon);
-      background: transparent;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 13px;
-      cursor: pointer;
-      transition: .2s;
-    }
-    .refresh:hover { background: var(--neon); color: #fff; box-shadow: 0 0 18px var(--neon); }
-
-    .theme {
-      position: fixed; top: 14px; right: 14px; z-index: 5;
-      width: 42px; height: 42px;
-      border-radius: 50%;
-      border: 1.5px solid var(--neon);
-      background: var(--glass);
-      font-size: 19px;
-      cursor: pointer;
-      box-shadow: 0 0 12px var(--neon-soft);
-    }
-
-    @keyframes twinkle { 0%, 100% { opacity: .15; } 50% { opacity: calc(var(--stars) * 1); } }
-    @keyframes floatUp { to { transform: translateY(-112vh) rotate(18deg); opacity: 0; } }
-    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-    @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
-  </style>
-</head>
-<body>
-  <div class="bg" id="bg">
-    <div class="cloud l"></div>
-    <div class="cloud r"></div>
-    <div class="water"></div>
-    <svg class="plants l" viewBox="0 0 300 260" preserveAspectRatio="none">
-      <path d="M0 260 L0 120 Q20 70 40 130 Q50 60 70 140 Q90 40 100 150 Q120 90 130 170 Q150 110 160 190 Q185 150 195 215 Q220 190 230 260 Z"/>
-      <path d="M0 260 Q30 150 60 260 Z M40 260 Q70 120 110 260 Z"/>
-    </svg>
-    <svg class="plants r" viewBox="0 0 300 260" preserveAspectRatio="none">
-      <path d="M0 260 L0 100 Q25 50 45 120 Q60 40 80 135 Q100 70 115 160 Q140 100 150 190 Q175 150 190 230 Q215 200 225 260 Z"/>
-      <path d="M0 260 Q35 130 70 260 Z M50 260 Q85 110 125 260 Z"/>
-    </svg>
-  </div>
-
-  <button class="theme" id="theme" aria-label="Theme badlo">🌙</button>
-
-  <main class="wrap">
-    <svg class="cat-svg" viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <!-- glowing heart behind the cat -->
-      <path d="M240 128 C196 100 198 50 226 52 C236 53 242 60 244 66 C249 54 264 46 277 56 C294 70 280 104 240 128 Z"
-            fill="none" stroke="#ff3fa4" stroke-width="3" stroke-linecap="round"/>
-      <g class="breath">
-        <!-- crown -->
-        <path d="M134 40 L138 16 L148 30 L160 10 L172 30 L182 16 L186 40 Z"
-              fill="none" stroke="#ff9fd2" stroke-width="2.4" stroke-linejoin="round"/>
-        <!-- ears -->
-        <polygon points="104,66 100,28 138,52" fill="#8d5f93" stroke="#ff3fa4" stroke-width="2.4" stroke-linejoin="round"/>
-        <polygon points="216,66 220,28 182,52" fill="#8d5f93" stroke="#ff3fa4" stroke-width="2.4" stroke-linejoin="round"/>
-        <polygon points="109,58 107,38 126,52" fill="#ff7ec0"/>
-        <polygon points="211,58 213,38 194,52" fill="#ff7ec0"/>
-        <!-- head -->
-        <ellipse cx="160" cy="98" rx="62" ry="50" fill="#9a6a9f" stroke="#ff3fa4" stroke-width="2.6"/>
-        <path d="M144 52 q4 12 -2 20 M160 50 q0 12 0 22 M176 52 q-4 12 2 20" stroke="#6d4572" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-        <!-- eyes asleep -->
-        <path d="M128 100 q11 10 22 0" stroke="#2a0f2e" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <path d="M170 100 q11 10 22 0" stroke="#2a0f2e" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <ellipse cx="124" cy="112" rx="8" ry="4.5" fill="#ff7ec0" opacity=".55"/>
-        <ellipse cx="196" cy="112" rx="8" ry="4.5" fill="#ff7ec0" opacity=".55"/>
-        <!-- nose + mouth -->
-        <path d="M155 108 h10 l-5 6 z" fill="#ff7ec0"/>
-        <path d="M160 114 q-4 7 -11 3 M160 114 q4 7 11 3" stroke="#2a0f2e" stroke-width="2" fill="none" stroke-linecap="round"/>
-        <!-- whiskers -->
-        <path d="M118 108 l-26 -4 M118 114 l-26 5 M202 108 l26 -4 M202 114 l26 5" stroke="#ffd6ec" stroke-width="1.6" stroke-linecap="round"/>
-      </g>
-      <!-- sign -->
-      <g transform="rotate(-2 160 170)">
-        <rect x="62" y="136" width="196" height="64" rx="7" fill="#170b1c" stroke="#ff3fa4" stroke-width="2.4"/>
-        <polygon points="62,136 84,136 62,158" fill="#ff3fa4" opacity=".75"/>
-        <polygon points="258,136 236,136 258,158" fill="#ff3fa4" opacity=".75"/>
-        <polygon points="62,200 84,200 62,178" fill="#ff3fa4" opacity=".75"/>
-        <polygon points="258,200 236,200 258,178" fill="#ff3fa4" opacity=".75"/>
-        <text x="160" y="164" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="15" fill="#fbe3f0">UNDER</text>
-        <text x="160" y="184" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="15" fill="#fbe3f0">MAINTENANCE</text>
-      </g>
-      <!-- paws -->
-      <ellipse cx="128" cy="138" rx="15" ry="10" fill="#b58bb9" stroke="#ff3fa4" stroke-width="2.2"/>
-      <ellipse cx="192" cy="136" rx="15" ry="10" fill="#b58bb9" stroke="#ff3fa4" stroke-width="2.2"/>
-      <path d="M122 140 v4 M129 141 v4 M186 138 v4 M193 139 v4" stroke="#6d4572" stroke-width="1.8" stroke-linecap="round"/>
-    </svg>
-
-    <h1>WE’LL BE BACK</h1>
-    <div class="soon">Soon</div>
-
-    <p class="sub">Thora sa kaam chal raha hai taake aap ka experience aur bhi pyara ho jaye.<br>
-      Sabr ka shukriya! 💗</p>
-
-    <div class="count" id="count">
-      <div class="box"><b id="d">00</b>
-        <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Days</span></div>
-      <div class="dash"></div>
-      <div class="box"><b id="h">00</b>
-        <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hours</span></div>
-      <div class="dash"></div>
-      <div class="box"><b id="m">00</b>
-        <span><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6M12 2v3"/></svg>Minutes</span></div>
-      <div class="dash"></div>
-      <div class="box"><b id="s">00</b>
-        <span><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Seconds</span></div>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For Janu Bacha</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Lexend:wght@300;400;500&family=Amiri:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- MAIN SCREEN -->
+    <div id="mainScreen">
+      <h1>Do You love Me?</h1>
+      <div class="buttons">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+      </div>
     </div>
 
-    <div class="line" style="margin-top:18px">
-      <div class="launch">🚀 Expected Launch: <strong id="launch">—</strong></div>
+    <!-- WHY SCREEN (Yes dabane ke baad) -->
+    <div id="whyScreen">
+      <h1>What Made You fall in love With Me?</h1>
+      <p class="sub">
+        I will only move to the next screen when you submit an answer containing
+        at least 20 words. 😼
+      </p>
+      <textarea id="whyText" placeholder="Type here..."></textarea>
+      <div id="whyHint"></div>
+      <button id="submitBtn">Submit to Daddy</button>
     </div>
 
-    <p class="see">See you soon! ♡</p>
-    <button class="refresh" onclick="location.reload()">Dobara check karo 🔄</button>
-  </main>
+    <!-- LETTER SCREEN -->
+    <div id="letterScreen">
+      <div class="hearts" id="hearts"></div>
+      <div class="stage">
+        <div class="bigenv env v1" id="bigEnv">
+          <div class="env-body">
+            <div class="env-back"></div>
+            <div class="env-paper">
+              <svg class="hrt" viewBox="0 0 24 24">
+                <path
+                  d="M12 21s-7.5-4.6-9.6-9.3C.8 8 3 4.5 6.6 4.5c2 0 3.6 1.1 5.4 3.2 1.8-2.1 3.4-3.2 5.4-3.2 3.6 0 5.8 3.5 4.2 7.2C19.5 16.4 12 21 12 21z"
+                />
+              </svg>
+            </div>
+            <div class="env-front"></div>
+            <div class="env-flap"></div>
+            <svg class="env-seal" viewBox="0 0 24 24">
+              <path
+                d="M12 21s-7.5-4.6-9.6-9.3C.8 8 3 4.5 6.6 4.5c2 0 3.6 1.1 5.4 3.2 1.8-2.1 3.4-3.2 5.4-3.2 3.6 0 5.8 3.5 4.2 7.2C19.5 16.4 12 21 12 21z"
+              />
+            </svg>
+          </div>
+        </div>
+        <div class="paper" id="paper">
+          <p>A Letter From Me to You ❤️ ,Dear Yashal,</p>
+          <p>
+            I don't really know where to start, but there are some things I want
+            you to know. Things I probably wouldn't say easily if you were
+            sitting right in front of me.
+          </p>
+          <p>
+            First of all, if I ever come to China, you will be one of the
+            biggest reasons behind that decision. I don't know what the future
+            holds or how things will turn out, but the thought of meeting you
+            someday is something I genuinely look forward to.
+          </p>
+          <p>
+            There's something else I want to tell you, and I hope you understand
+            it.
+          </p>
+          <p>
+            I've trusted people before. I've had expectations from people, I've
+            believed their words, and I've given them chances. But somehow,
+            almost everyone I expected something from ended up breaking that
+            trust. Maybe that's why trusting someone has become so difficult for
+            me now.
+          </p>
+          <p>
+            I don't easily trust people anymore. And honestly, that's the reason
+            I sometimes don't put in as much effort as I actually want to.
+          </p>
+          <p>
+            It's not that I can't make an effort. I can. I can give my time, my
+            attention, and so much more when I genuinely want to. But I'm
+            scared.
+          </p>
+          <p>
+            I'm scared that if I get too attached, I'll become vulnerable. I'm
+            scared that I'll start expecting things, and when those expectations
+            aren't met, I'll end up breaking myself all over again.
+          </p>
 
-  <script>
-    // ========== YAHAN APNI DATE AUR TIME LIKHEIN ==========
-    // Format: YYYY-MM-DDTHH:MM:SS+05:00   (+05:00 = Pakistan time)
-    var TARGET = "2026-12-15T20:00:00+05:00";
-    // ======================================================
+          <p>
+            I don't want to go through that feeling again. It's difficult for me
+            to let someone get close to me now. Winning my trust isn't easy
+            anymore, not because I don't want to trust someone, but because I've
+            learned what it feels like when that trust gets broken.
+          </p>
 
-    var target = new Date(TARGET).getTime();
-    var $ = function (id) { return document.getElementById(id); };
-    var pad = function (n) { return n < 10 ? "0" + n : "" + n; };
+          <p>
+            And look at this website. I've spent three days working on it.
+            Today, I gave almost my entire day to it. I could have done so many
+            other things, but I chose to spend that time making something for
+            you.
+          </p>
 
-    function tick() {
-      var diff = target - Date.now();
-      if (isNaN(target) || diff <= 0) {
-        $("count").style.display = "none";
-        $("launch").textContent = "Hum wapas aa gaye! 🎉";
-        if (!isNaN(target)) { clearInterval(timer); setTimeout(function () { location.reload(); }, 5000); }
-        return;
-      }
-      var days = Math.floor(diff / 86400000);
-      $("d").textContent = pad(days);
-      $("h").textContent = pad(Math.floor(diff / 3600000) % 24);
-      $("m").textContent = pad(Math.floor(diff / 60000) % 60);
-      $("s").textContent = pad(Math.floor(diff / 1000) % 60);
-      $("launch").textContent = days >= 1 ? "In " + days + (days === 1 ? " Day" : " Days") : "Aaj hi! 💖";
-    }
-    var timer = setInterval(tick, 1000);
-    tick();
+          <p>
+            I can do all these things. I can put in the effort. I can make
+            something special. But there's always this little fear somewhere in
+            my mind:
+          </p>
 
-    // stars
-    var bg = $("bg");
-    for (var i = 0; i < 70; i++) {
-      var s = document.createElement("div");
-      s.className = "star";
-      s.style.left = Math.random() * 100 + "%";
-      s.style.top = Math.random() * 70 + "%";
-      s.style.animationDelay = Math.random() * 3 + "s";
-      s.style.transform = "scale(" + (0.6 + Math.random() * 1.4) + ")";
-      bg.appendChild(s);
-    }
+          <p>
+            What if all of this goes to waste? What if I give someone a part of
+            myself, only to find out that it meant nothing to them? What if I
+            get used, or what if things don't turn out the way I hoped?
+          </p>
+          <p>That's what scares me, Yashal.</p>
 
-    // floating neon hearts
-    var sym = ["♡", "♡", "♥", "✦", "♡"];
-    for (var j = 0; j < 16; j++) {
-      var h = document.createElement("div");
-      h.className = "fh";
-      h.textContent = sym[Math.floor(Math.random() * sym.length)];
-      h.style.left = Math.random() * 100 + "vw";
-      h.style.fontSize = 14 + Math.random() * 24 + "px";
-      h.style.animationDuration = 9 + Math.random() * 10 + "s";
-      h.style.animationDelay = Math.random() * 10 + "s";
-      document.body.appendChild(h);
-    }
+          <p>
+            I'm not telling you all this because I want you to promise me
+            anything, or because I expect you to fix what other people have
+            broken. That's not your responsibility.
+          </p>
 
-    // night / day toggle
-    var root = document.documentElement, btn = $("theme");
-    function setTheme(t) {
-      root.setAttribute("data-theme", t);
-      btn.textContent = t === "night" ? "🌙" : "☀️";
-    }
-    try { setTheme(localStorage.getItem("mtheme") || "night"); } catch (e) { setTheme("night"); }
-    btn.addEventListener("click", function () {
-      var next = root.getAttribute("data-theme") === "night" ? "day" : "night";
-      setTheme(next);
-      try { localStorage.setItem("mtheme", next); } catch (e) {}
-    });
-  </script>
-</body>
+          <p>
+            I just want you to understand me a little better. Sometimes when I
+            seem distant, or when I don't express things properly, there's more
+            going on inside my head than you might realise.
+          </p>
+
+          <p>
+            I don't know what we'll become in the future, and I don't want to
+            make promises about things neither of us can predict. But I do know
+            that I wouldn't be putting this much thought and effort into
+            something if you didn't matter to me.
+          </p>
+
+          <p>
+            So, Yashal, please don't just see this website as a few envelopes,
+            songs, pictures, and messages.
+          </p>
+
+          <p>
+            See the time behind it. See the effort. And maybe understand that
+            someone who finds it difficult to trust people still wanted to make
+            something special for you.
+          </p>
+          <p class="my-badge warning">
+            I hope someday I won't have to be afraid of getting attached.
+          </p>
+          <p>
+            And if that day comes, I hope we can look back at this little
+            website and smile.
+          </p>
+          <p>Take care of yourself, okay?</p>
+          <p class="sign">Yours,,<br />Salar ❤️</p>
+        </div>
+      </div>
+      <button id="nextBtn">Next</button>
+    </div>
+
+    <!-- ENVELOPES SCREEN -->
+    <div id="envScreen">
+      <div class="hearts" id="envHearts"></div>
+      <h1>A Little World of Us💌</h1>
+      <div class="twin-clock" id="twinClock"></div>
+
+      <div class="env-grid" id="envGrid"></div>
+    </div>
+
+    <!-- MESSAGE MODAL (chhote envelopes ke liye) -->
+    <div id="msgModal">
+      <div class="msg-card">
+        <h3 id="msgTitle"></h3>
+        <p id="msgText"></p>
+        <button id="msgClose">Close it</button>
+      </div>
+    </div>
+
+    <!-- READER SCREEN (kahani) -->
+    <div id="readerScreen" data-theme="sepia">
+      <div id="readerHearts" aria-hidden="true">
+        <div class="heart-side left"></div>
+        <div class="heart-side right"></div>
+      </div>
+      <div class="progress" aria-label="Reading progress">
+        <div id="progressBar"></div>
+        <span id="progressText">0% read</span>
+      </div>
+      <header class="reader-bar">
+        <div class="chapter-picker" id="chapterPicker">
+          <button
+            type="button"
+            class="chapter-picker-trigger"
+            id="chapterPickerToggle"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+          >
+            <span class="picker-icon">☷</span>
+            <span class="picker-copy"
+              ><small>JUMP TO CHAPTER</small
+              ><strong id="chapterPickerLabel">Choose a chapter</strong></span
+            >
+            <span class="picker-chevron">⌄</span>
+          </button>
+          <div
+            class="chapter-picker-menu"
+            id="chapterPickerMenu"
+            role="listbox"
+            aria-label="Book chapters"
+          ></div>
+          <select
+            id="chapterSelect"
+            aria-label="Chapter chuno"
+            tabindex="-1"
+            aria-hidden="true"
+          ></select>
+        </div>
+        <div class="tools">
+          <button class="icon-btn" id="fontMinus" aria-label="Chhota">
+            A-
+          </button>
+          <button class="icon-btn" id="fontPlus" aria-label="Bara">A+</button>
+          <button class="icon-btn theme-btn" data-t="light" aria-label="Light">
+            ☀️
+          </button>
+          <button class="icon-btn theme-btn" data-t="sepia" aria-label="Sepia">
+            📜
+          </button>
+          <button class="icon-btn theme-btn" data-t="dark" aria-label="Dark">
+            🌙
+          </button>
+        </div>
+        <button
+          id="readerBack"
+          class="reader-back"
+          aria-label="Back to Envelopes"
+        >
+          ← <span>Back to Envelopes</span>
+        </button>
+      </header>
+      <main id="readerBody">
+        <article id="readerArticle"></article>
+        <div class="chap-nav">
+          <button id="prevChap">← Previous</button>
+          <button id="nextChap">Next →</button>
+        </div>
+        <p id="endNote"></p>
+      </main>
+    </div>
+
+    <!-- WELCOME SCREEN (jab wo pehle kahani shuru kar chuki ho) -->
+    <div id="welcomeScreen">
+      <div class="hearts" id="welcomeHearts"></div>
+      <div class="w-greet">
+        <small>WELCOME BACK</small><b>Thank you for coming back</b><i>❦</i>
+      </div>
+      <button id="novelBtn">
+        <span class="n-title" id="novelTitle"></span
+        ><span class="n-sub" id="novelSub"></span>
+      </button>
+      <div class="w-row">
+        <button id="welcomeEnv" class="w-link">💌 View envelopes</button>
+        <button id="welcomeReset" class="w-link">↺ Start over</button>
+      </div>
+    </div>
+
+    <!-- SONGS SCREEN -->
+    <div id="songsScreen">
+      <div class="songs-bg" id="songsBg"></div>
+      <header class="songs-top">
+        <button id="songsBack" class="icon-btn" aria-label="Wapis">←</button>
+        <h2>Favourite Songs</h2>
+      </header>
+      <div class="scroll">
+        <div class="songs-layout">
+          <section class="player-card">
+            <div class="cover" id="cover"><span>🎵</span></div>
+            <div class="meta">
+              <b id="nowTitle">Pick a Song.</b><small id="nowArtist"></small>
+            </div>
+            <small id="nowHint"></small>
+            <input type="range" id="seek" min="0" max="100" value="0" />
+            <div class="times">
+              <span id="curTime">0:00</span><span id="durTime">0:00</span>
+            </div>
+            <div class="ctrl">
+              <button
+                id="repeatBtn"
+                class="icon-btn"
+                aria-label="Repeat"
+                aria-pressed="false"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M17 2l4 4-4 4" />
+                  <path d="M3 11V9a3 3 0 0 1 3-3h15" />
+                  <path d="M7 22l-4-4 4-4" />
+                  <path d="M21 13v2a3 3 0 0 1-3 3H3" />
+                </svg>
+              </button>
+              <button id="prevSong" class="icon-btn" aria-label="Pichla">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M6 6h2v12H6zM9.5 12 18 6v12z" />
+                </svg>
+              </button>
+              <button id="playSong" class="icon-btn play" aria-label="Play">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="1em"
+                  height="1em"
+                  fill="currentColor"
+                >
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </button>
+              <button id="nextSong" class="icon-btn" aria-label="Agla">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M16 6h2v12h-2zM6 18V6l8.5 6z" />
+                </svg>
+              </button>
+              <button id="heartBtn" class="heart" aria-label="Pasand">♡</button>
+            </div>
+          </section>
+          <section class="playlist-card">
+            <h3 class="pl-title">Playlist <span id="plCount"></span></h3>
+            <div id="songList"></div>
+          </section>
+        </div>
+      </div>
+      <audio id="audio" preload="none"></audio>
+    </div>
+
+    <!-- PROUD / APPRECIATION SCREEN (Yashal) -->
+    <div id="proudScreen" aria-hidden="true">
+      <div class="hearts pr-hearts" id="prHearts"></div>
+      <div class="pr-confetti" id="prConfetti" aria-hidden="true"></div>
+      <header class="pr-top">
+        <button id="prBack" class="pr-back" aria-label="Back to Envelopes">
+          ← <span>Back to Envelopes</span>
+        </button>
+      </header>
+
+      <div class="pr-scroll" id="prScroll">
+        <main class="pr-wrap">
+          <!-- HERO -->
+          <section class="pr-hero">
+            <span class="pr-kicker"
+              >HUNAN INSTITUTE OF TECHNOLOGY · CLASS OF 2026</span
+            >
+            <h1 class="pr-title">So Proud of You,<br /><em>Yashal</em></h1>
+            <p class="pr-sub">
+              Freshmen Representative of 2026 &mdash; the voice of an entire
+              class 🎓
+            </p>
+            <button
+              type="button"
+              class="pr-photo pr-frame"
+              data-lb="1"
+              aria-label="Open photo"
+            >
+              <img
+                src="yashal2.jpg"
+                alt="Yashal giving the freshmen representative speech"
+              />
+              <span class="pr-badge">🎓 Freshmen Representative · 2026</span>
+            </button>
+            <button type="button" id="prCelebrate" class="pr-btn">
+              🎉 Celebrate Yashal
+            </button>
+          </section>
+
+          <!-- THE DAY -->
+          <section class="pr-sec">
+            <h2 class="pr-h pr-reveal">A Day to Remember</h2>
+            <p class="pr-lead pr-reveal">
+              The 2026 International Student Opening Ceremony at Hunan Institute
+              of Technology. A hall full of teachers, guests and leaders, and
+              one person trusted to speak for the whole freshmen class. That
+              person was you.
+            </p>
+            <div class="pr-gallery pr-reveal">
+              <button type="button" class="pr-photo pr-g" data-lb="0">
+                <img
+                  src="yashal1.jpg"
+                  loading="lazy"
+                  alt="The opening ceremony hall"
+                />
+                <span>The opening ceremony</span>
+              </button>
+              <button type="button" class="pr-photo pr-g" data-lb="1">
+                <img
+                  src="yashal2.jpg"
+                  loading="lazy"
+                  alt="Yashal speaking at the podium"
+                />
+                <span>Speaking for the whole class</span>
+              </button>
+              <button type="button" class="pr-photo pr-g" data-lb="2">
+                <img
+                  src="yashal3.jpg"
+                  loading="lazy"
+                  alt="Yashal reading her speech"
+                />
+                <span>Calm, focused, graceful</span>
+              </button>
+              <button type="button" class="pr-photo pr-g" data-lb="3">
+                <img
+                  src="yashal4.jpg"
+                  loading="lazy"
+                  alt="Yashal at the podium from the side"
+                />
+                <span>Standing tall</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- WORDS -->
+          <section class="pr-sec">
+            <h2 class="pr-h pr-reveal">What I Want You to Know</h2>
+            <div class="pr-paper">
+              <p class="pr-reveal">
+                Yashal, I am so proud of you. Truly, from my heart.
+              </p>
+              <p class="pr-reveal">
+                You left Pakistan and went to a new country to study, with a new
+                language, new weather, new food and new faces. That takes a kind
+                of courage that never shows up on a certificate.
+              </p>
+              <p class="pr-reveal">
+                And then, out of every student in the class of 2026, you were
+                the one standing at that podium, speaking on behalf of all of
+                them. Nobody gets that place by luck. It came from who you are:
+                your confidence, your grace, and the way people trust you.
+              </p>
+              <p class="pr-reveal">
+                Speaking in front of teachers, guests and leaders is hard for
+                anyone. You held that microphone, you stayed calm, and you
+                carried your whole class with your voice.
+              </p>
+              <p class="pr-reveal">
+                I know being far from home is not always easy. There will be
+                tiring days, homesick nights and moments when you doubt
+                yourself. On those days, come back to this page and remember how
+                you looked in these pictures: strong, steady, and shining.
+              </p>
+            </div>
+          </section>
+
+          <!-- COURAGE -->
+          <section class="pr-sec">
+            <h2 class="pr-h pr-reveal">A Little Courage for the Road</h2>
+            <div class="pr-cards">
+              <div class="pr-card pr-reveal">
+                <i>🌟</i><b>You belong there.</b>
+                <p>
+                  You earned your place in that hall. Never think you are less
+                  than anyone in that room.
+                </p>
+              </div>
+              <div class="pr-card pr-reveal">
+                <i>🌱</i><b>One day at a time.</b>
+                <p>
+                  Don't carry the whole semester on your shoulders at once. Do
+                  your best today, rest, and repeat tomorrow.
+                </p>
+              </div>
+              <div class="pr-card pr-reveal">
+                <i>🧭</i><b>Mistakes are okay.</b>
+                <p>
+                  New language, new system, new everything. Stumbling sometimes
+                  is part of learning, not a sign that you are failing.
+                </p>
+              </div>
+              <div class="pr-card pr-reveal">
+                <i>🤝</i><b>Ask for help.</b>
+                <p>
+                  Asking is not weakness. Teachers, friends and seniors are
+                  there for exactly this, and so am I.
+                </p>
+              </div>
+              <div class="pr-card pr-reveal">
+                <i>💧</i><b>Take care of yourself.</b>
+                <p>
+                  Eat on time, sleep enough, drink water. Your health comes
+                  before every deadline.
+                </p>
+              </div>
+              <div class="pr-card pr-reveal">
+                <i>💖</i><b>You are never alone.</b>
+                <p>
+                  Wherever you are, someone is cheering for you very loudly.
+                  That someone is me.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- DUA -->
+          <section class="pr-sec">
+            <h2 class="pr-h pr-reveal">Meri Dua 🤲</h2>
+            <p class="pr-lead pr-reveal">
+              Two beautiful duas from the Qur'an, and one from my heart.
+            </p>
+            <div class="pr-dua-grid">
+              <div class="pr-dua-card pr-reveal">
+                <p class="pr-ar" lang="ar" dir="rtl">رَبِّ زِدْنِي عِلْمًا</p>
+                <p class="pr-tr">Rabbi zidni ilma</p>
+                <p class="pr-mean">"My Lord, increase me in knowledge."</p>
+                <span class="pr-ref">SURAH TA-HA 20:114</span>
+              </div>
+              <div class="pr-dua-card pr-reveal">
+                <p class="pr-ar" lang="ar" dir="rtl">
+                  رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي
+                </p>
+                <p class="pr-tr">Rabbi-shrah li sadri, wa yassir li amri</p>
+                <p class="pr-mean">
+                  "My Lord, open my heart for me and make my task easy." The dua
+                  of Musa (AS) before he spoke.
+                </p>
+                <span class="pr-ref">SURAH TA-HA 20:25–26</span>
+              </div>
+              <div class="pr-dua-card pr-dua-big pr-reveal">
+                <p class="pr-dua-ur">
+                  یا اللہ، یشل انجم کو اس پردیس میں ہر قدم پر کامیابی عطا فرما۔
+                  اس کی تعلیم میں برکت دے، اس کے علم میں اضافہ فرما اور اس کی ہر
+                  مشکل کو آسان کر دے۔ اسے صحت، سکون اور ہمت عطا فرما۔ اسے ہر بری
+                  نظر اور ہر پریشانی سے محفوظ رکھ۔ وہ جو خواب دیکھ رہی ہے، انہیں
+                  پورا فرما اور وہ جہاں بھی جائے، اسے عزت اور محبت نصیب فرما۔
+
+                  <br />آمین یا رب العالمین۔ 🤲❤️
+                </p>
+                <p class="pr-mean">
+                  May Allah grant you success at every step in a land far from
+                  home, bless your studies, ease every difficulty, and keep you
+                  safe, healthy and at peace. Ameen.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- CLOSING -->
+          <section class="pr-sec pr-final pr-reveal">
+            <p class="pr-final-text">
+              Go shine, Yashal. Your whole class is lucky to have you as their
+              voice, and I am lucky to know you.
+            </p>
+            <p class="pr-sign">With all my pride and prayers,<br />Salar ❤️</p>
+            <button type="button" id="prBack2" class="pr-btn">
+              ← Back to Envelopes
+            </button>
+          </section>
+        </main>
+      </div>
+
+      <!-- PHOTO LIGHTBOX -->
+      <div id="prLightbox" aria-hidden="true">
+        <button
+          type="button"
+          id="prLbClose"
+          class="pr-lb-btn pr-lb-x"
+          aria-label="Close"
+        >
+          ✕
+        </button>
+        <button
+          type="button"
+          id="prLbPrev"
+          class="pr-lb-btn pr-lb-prev"
+          aria-label="Previous"
+        >
+          ‹
+        </button>
+        <img id="prLbImg" alt="" />
+        <p id="prLbCap"></p>
+        <button
+          type="button"
+          id="prLbNext"
+          class="pr-lb-btn pr-lb-next"
+          aria-label="Next"
+        >
+          ›
+        </button>
+      </div>
+    </div>
+
+    <!-- MINI PLAYER (kahani parhte waqt bhi dikhta hai) -->
+    <div id="miniPlayer">
+      <div class="mini-cover" id="miniCover">🎵</div>
+      <div class="mini-meta">
+        <b id="miniTitle"></b><small id="miniArtist"></small>
+      </div>
+      <button id="miniPrev" class="icon-btn" aria-label="Pichla">
+        <svg
+          viewBox="0 0 24 24"
+          width="22"
+          height="22"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M6 6h2v12H6zM9.5 12 18 18V6z" />
+        </svg>
+      </button>
+      <button id="miniPlay" class="icon-btn play" aria-label="Play">
+        <svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+      </button>
+      <button id="miniNext" class="icon-btn" aria-label="Agla">
+        <svg
+          viewBox="0 0 24 24"
+          width="22"
+          height="22"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M16 6h2v12h-2zM6 18V6l8.5 6z" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- LIBRARY SCREEN (ab isi page ke andar, taake gaana band na ho) -->
+    <div id="libraryScreen">
+      <div class="lib-wrap">
+        <button type="button" class="lib-back" id="libraryBack">
+          ← Back to envelopes
+        </button>
+        <header class="lib-head">
+          <div class="lib-eyebrow">OUR BOOKS</div>
+          <h1>The Library</h1>
+          <p class="lib-sub">pick a story, and stay a while</p>
+          <div class="lib-orn"><i></i>❦<i></i></div>
+        </header>
+        <div id="libShelves"></div>
+      </div>
+    </div>
+
+    <!-- WRITE A LETTER (Google Sheet par jata hai) -->
+    <div id="writeScreen">
+      <div class="wl-wrap">
+        <button type="button" class="wl-back" id="writeBack">
+          ← Back to envelopes
+        </button>
+        <div class="wl-paper">
+          <div class="wl-eyebrow">A LETTER FOR SALAR</div>
+          <h1>Write Me a Letter</h1>
+          <p class="wl-sub">
+            anything you want to say. I will read every word ❦
+          </p>
+          <textarea
+            id="writeText"
+            placeholder="Dear Salar,&#10;&#10;..."
+          ></textarea>
+          <div id="writeHint"></div>
+          <button type="button" id="writeSend">Send letter 💌</button>
+        </div>
+        <div class="wl-done" id="writeDone">
+          <div class="wl-big">💌</div>
+          <h2>Your letter is on its way</h2>
+          <p>Thank you for writing to me. I will read it soon ❤️</p>
+          <button type="button" id="writeAgain">Write another</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LITTLE THINGS (iframe, isi page ke andar) -->
+    <div id="littleScreen">
+      <iframe id="littleFrame" title="Little Things"></iframe>
+    </div>
+    <div id="kissScreen">
+      <div class="kiss-hearts" id="kissHearts"></div>
+      <div class="kiss-lips">💋</div>
+      <div class="kiss-mwah">Mwahhh 😘</div>
+      <p class="kiss-text">
+        Ye lo, meri taraf se ek bohat pyari si kiss, Yashal Meri jan ❤️
+      </p>
+      <button type="button" id="kissClose">Close it</button>
+    </div>
+
+    <!-- CAT SCREEN -->
+    <div id="catScreen">
+      <h1>Bandri ❤️<br />Stop messing with me 😼</h1>
+      <img id="catImg" src="cat.png" alt="Cat with Gun" />
+    </div>
+
+    <script src="chapters.js"></script>
+    <script src="songs.js"></script>
+    <script src="mir.js"></script>
+    <script src="library-data.js"></script>
+    <script src="script.js"></script>
+  </body>
 </html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4a2233">
+<title>The Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--c1:#4A2233;--c2:#7A3B52;--c3:#B0486B;--c4:#E27396;--c6:#EA9AB2;--c8:#B3DEE2;--c9:#EFCFE3;--c10:#EAF2D7;--gold:#EBD3AE}
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;color:#fff;font-family:'Lora',serif;padding:26px clamp(16px,5vw,64px) 70px;
+ background:radial-gradient(ellipse at 50% 0%,rgba(255,143,163,.38),transparent 55%),radial-gradient(circle at 15% 85%,rgba(226,115,150,.26),transparent 45%),radial-gradient(circle at 90% 70%,rgba(179,222,226,.1),transparent 40%),linear-gradient(160deg,var(--c2),var(--c1));background-attachment:fixed}
+.wrap{max-width:1000px;margin:0 auto}
+.back{display:inline-block;padding:11px 22px;border-radius:999px;font-size:.95rem;font-weight:700;text-decoration:none;color:var(--c1);background:linear-gradient(135deg,var(--c10),var(--c9));box-shadow:0 8px 20px rgba(0,0,0,.3);transition:transform .25s}
+.back:hover{transform:translateY(-3px)}
+header{text-align:center;margin:30px 0 44px}
+.eyebrow{letter-spacing:.38em;font-size:.72rem;opacity:.75}
+h1{font-family:'Caveat',cursive;font-size:clamp(3rem,8vw,4.6rem);font-weight:600;line-height:1.05;margin:6px 0 8px;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.sub{font-style:italic;opacity:.8}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:18px;color:var(--c6)}
+.orn i{display:block;width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--c6),transparent)}
+section.series{margin-bottom:54px}
+.series h2{font-family:'Caveat',cursive;font-size:2.2rem;font-weight:600;display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.series h2::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.45),transparent)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:30px 24px;padding-bottom:22px;position:relative}
+.shelf::after{content:'';position:absolute;left:-8px;right:-8px;bottom:0;height:10px;border-radius:6px;background:linear-gradient(rgba(255,255,255,.14),rgba(0,0,0,.28));box-shadow:0 10px 18px rgba(0,0,0,.3)}
+.book{display:block;text-decoration:none;color:inherit;animation:rise .7s both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.cover{position:relative;aspect-ratio:2/3;border-radius:4px 12px 12px 4px;padding:20px 14px 16px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;
+ background:linear-gradient(150deg,var(--a),var(--b));box-shadow:0 18px 30px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.08);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;transform-origin:left center}
+.cover::before{content:'';position:absolute;left:0;top:0;bottom:0;width:11px;border-radius:4px 0 0 4px;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.1) 60%,transparent)}
+.cover::after{content:'';position:absolute;inset:9px 9px 9px 18px;border:1px solid rgba(235,211,174,.45);border-radius:2px;pointer-events:none}
+a.book:hover .cover{transform:perspective(900px) rotateY(-14deg) translateY(-6px);box-shadow:24px 24px 34px rgba(0,0,0,.5)}
+.cover .ser{font-size:.58rem;letter-spacing:.32em;color:var(--gold);margin-top:6px;padding-left:8px}
+.cover h3{font-family:'Lora',serif;font-weight:500;font-style:italic;font-size:1.12rem;line-height:1.25;color:#fff;padding:0 8px 0 14px;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.cover .no{font-size:.58rem;letter-spacing:.32em;color:var(--gold);padding-left:8px;margin-bottom:6px}
+.cover .fl{color:var(--gold);font-size:1.1rem;padding-left:8px}
+.meta{margin-top:12px;text-align:center;font-size:.8rem;opacity:.85;line-height:1.4}
+.chip{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:999px;font-size:.72rem;background:linear-gradient(135deg,var(--c10),var(--c9));color:var(--c1);font-weight:700}
+.book.soon{opacity:.55;cursor:default}
+.book.soon .cover{filter:saturate(.35) brightness(.8)}
+.book.soon .cover .ribbon{position:absolute;top:16px;right:-8px;background:var(--c4);color:var(--c1);font-size:.55rem;letter-spacing:.18em;font-weight:700;padding:4px 10px;z-index:2;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.c-story{--a:#7A3B52;--b:#2d1019}.c-mir{--a:#2a0d1b;--b:#a4133c}.c-soon{--a:#4a3a40;--b:#231519}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html?return=envelopes">← Back to envelopes</a>
+  <header>
+    <div class="eyebrow">OUR BOOKS</div>
+    <h1>The Library</h1>
+    <p class="sub">pick a story, and stay a while</p>
+    <div class="orn"><i></i>❦<i></i></div>
+  </header>
+  <div id="shelves"></div>
+</div>
+<script src="chapters.js"></script>
+<script src="mir.js"></script>
+<script src="library-data.js"></script>
+<script>
+const WORDS = ['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'];
+const box = document.getElementById('shelves');
+function progressOf(id) {
+  try {
+    const reg = BOOK_REGISTRY[id]; const s = JSON.parse(localStorage.getItem(reg.key));
+    return s && typeof s.ch === 'number' ? s.ch + 1 : 0;
+  } catch (e) { return 0; }
+}
+let d = 0;
+LIBRARY.forEach(sr => {
+  const sec = document.createElement('section'); sec.className = 'series';
+  sec.innerHTML = '<h2></h2><div class="shelf"></div>';
+  sec.querySelector('h2').textContent = sr.series;
+  const shelf = sec.querySelector('.shelf');
+  sr.books.forEach(b => {
+    const open = b.id && BOOK_REGISTRY[b.id] && BOOK_REGISTRY[b.id].chapters().length;
+    const el = document.createElement(open ? 'a' : 'div');
+    el.className = 'book' + (open ? '' : ' soon');
+    el.style.setProperty('--d', (d++ * 0.08) + 's');
+    if (open) el.href = 'reader.html?book=' + b.id;
+    const cls = open ? 'c-' + b.id : 'c-soon';
+    el.innerHTML = '<div class="cover ' + cls + '">' + (open ? '' : '<span class="ribbon">COMING SOON</span>') +
+      '<span class="ser"></span><h3></h3><span class="fl">❦</span><span class="no"></span></div><div class="meta"></div>';
+    el.querySelector('.ser').textContent = sr.series.toUpperCase();
+    el.querySelector('h3').textContent = b.title;
+    el.querySelector('.no').textContent = 'BOOK ' + (WORDS[b.no] || b.no).toUpperCase();
+    const meta = el.querySelector('.meta');
+    if (open) {
+      const n = BOOK_REGISTRY[b.id].chapters().length, p = progressOf(b.id);
+      meta.innerHTML = n + (n === 1 ? ' chapter' : ' chapters') + '<br>';
+      const chip = document.createElement('span'); chip.className = 'chip';
+      chip.textContent = p ? 'Continue · Ch ' + p : 'Start reading';
+      meta.appendChild(chip);
+    } else meta.textContent = 'Coming soon';
+    shelf.appendChild(el);
+  });
+  box.appendChild(sec);
+});
+</script>
+</body>
+</html>

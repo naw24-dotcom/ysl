@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Reading</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4ECDD;--fg:#33231f;--muted:#8d7468;--accent:#B0486B;--bar:rgba(244,236,221,.93);--line:rgba(60,35,30,.14);--card:rgba(255,255,255,.55);--ff:'Lora',Georgia,serif;--fs:20px;--lh:1.85}
+body[data-theme=light]{--bg:#FFFDFB;--fg:#2a1b21;--muted:#8a6f78;--bar:rgba(255,253,251,.94);--line:rgba(0,0,0,.1);--card:#fff}
+body[data-theme=rose]{--bg:#F8E7EE;--fg:#4A2233;--muted:#946a7a;--bar:rgba(248,231,238,.94);--line:rgba(74,34,51,.15)}
+body[data-theme=dark]{--bg:#150810;--fg:#E3D0D8;--muted:#a98c97;--accent:#EA9AB2;--bar:rgba(21,8,16,.94);--line:rgba(255,255,255,.12);--card:rgba(255,255,255,.06)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--fg);font-family:var(--ff);transition:background .4s,color .4s;min-height:100vh}
+::selection{background:var(--accent);color:#fff}
+button{font-family:inherit;cursor:pointer;color:inherit;border:none;background:none}
+
+/* top bar */
+#bar{position:fixed;top:0;left:0;right:0;z-index:30;background:var(--bar);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:transform .35s ease;padding-top:env(safe-area-inset-top)}
+#bar.hide{transform:translateY(-110%)}
+.bar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:8px 12px}
+.ibtn{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.05rem;text-decoration:none;color:var(--fg);transition:background .2s}
+.ibtn:hover{background:var(--line)}
+.ttl{flex:1;text-align:center;min-width:0}
+.ttl b{display:block;font-size:.9rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl small{display:block;font-size:.72rem;color:var(--muted);margin-top:1px}
+#prog{height:2px;background:var(--line)}
+#progFill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),#EBD3AE);transition:width .15s}
+
+/* reading page */
+#page{max-width:680px;margin:0 auto;padding:118px 26px 90px}
+.opener{text-align:center;margin-bottom:46px;animation:rise .9s both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:.74rem;letter-spacing:.42em;color:var(--accent);font-weight:500;padding-left:.42em}
+.opener h2{font-style:italic;font-weight:500;font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.2;margin:14px 0 20px}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--accent)}
+.orn i{display:block;width:64px;height:1px;background:linear-gradient(90deg,transparent,var(--accent))}
+.orn i:last-child{transform:scaleX(-1)}
+#chapter{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto;-webkit-hyphens:auto;animation:rise 1s .15s both}
+#chapter p{text-indent:1.6em;margin:0}
+#chapter p.first{text-indent:0}
+#chapter p.first::first-letter{float:left;font-size:3.7em;line-height:.82;padding:.07em .1em 0 0;color:var(--accent);font-weight:600}
+#chapter p.gap{margin-top:.9em;text-indent:0}
+.endmark{text-align:center;color:var(--accent);margin:46px 0 30px;font-size:1.3rem;letter-spacing:.5em;padding-left:.5em}
+.chnav{display:flex;gap:12px}
+.chnav button{flex:1;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-align:left;transition:transform .25s,border-color .25s}
+.chnav button:hover:not(:disabled){transform:translateY(-3px);border-color:var(--accent)}
+.chnav button:disabled{opacity:.3;cursor:default}
+.chnav small{display:block;font-size:.68rem;letter-spacing:.22em;color:var(--accent);margin-bottom:5px}
+.chnav b{display:block;font-weight:500;font-style:italic;font-size:.98rem;line-height:1.3}
+.chnav button.nx{text-align:right}
+#fin{display:none;text-align:center;margin-top:34px;padding:28px 20px;border-radius:18px;border:1px dashed var(--accent);color:var(--muted);font-style:italic}
+#fin.show{display:block}
+#fin a{display:inline-block;margin-top:14px;font-style:normal;font-size:.9rem;color:#fff;background:var(--accent);padding:10px 22px;border-radius:999px;text-decoration:none}
+
+/* drawer + settings */
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
+#scrim.show{opacity:1;pointer-events:auto}
+#toc{position:fixed;top:0;bottom:0;left:0;width:min(86vw,340px);z-index:50;background:var(--bg);transform:translateX(-105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+#toc.show{transform:none;box-shadow:8px 0 30px rgba(0,0,0,.3)}
+#toc h3{padding:22px 22px 6px;font-weight:500;font-size:1.05rem}
+#toc .bk{padding:0 22px 14px;font-size:.78rem;color:var(--muted);border-bottom:1px solid var(--line)}
+#tocList{flex:1;overflow-y:auto;padding:8px 10px 24px}
+#tocList button{display:flex;gap:14px;align-items:baseline;width:100%;text-align:left;padding:13px 12px;border-radius:12px;font-size:.95rem;line-height:1.3}
+#tocList button:hover{background:var(--line)}
+#tocList button.cur{background:var(--line);color:var(--accent);font-weight:600}
+#tocList i{font-style:normal;font-size:.75rem;color:var(--muted);min-width:22px}
+#set{position:fixed;left:0;right:0;bottom:0;z-index:50;max-width:520px;margin:0 auto;background:var(--bg);border-radius:22px 22px 0 0;padding:22px 24px calc(26px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#set.show{transform:none;box-shadow:0 -10px 40px rgba(0,0,0,.3)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.row:last-child{margin-bottom:0}
+.row>span{font-size:.78rem;letter-spacing:.14em;color:var(--muted)}
+.seg{display:flex;gap:8px}
+.seg button{padding:9px 14px;border-radius:999px;border:1px solid var(--line);font-size:.9rem}
+.seg button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.dots button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line)}
+.dots button.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--accent)}
+.dots [data-t=sepia]{background:#F4ECDD}.dots [data-t=light]{background:#FFFDFB}.dots [data-t=rose]{background:#F8E7EE}.dots [data-t=dark]{background:#150810}
+</style>
+</head>
+<body data-theme="sepia">
+<header id="bar">
+  <div class="bar-in">
+    <a class="ibtn" href="library.html" aria-label="Library">←</a>
+    <div class="ttl"><b id="bkName"></b><small id="stat"></small></div>
+    <button class="ibtn" id="tocBtn" aria-label="Contents">☰</button>
+    <button class="ibtn" id="setBtn" aria-label="Settings" style="font-family:Lora,serif;font-weight:600">Aa</button>
+  </div>
+  <div id="prog"><div id="progFill"></div></div>
+</header>
+
+<main id="page">
+  <header class="opener" id="opener"></header>
+  <article id="chapter"></article>
+  <div class="endmark">❦ ❦ ❦</div>
+  <nav class="chnav"><button id="prev"></button><button id="next" class="nx"></button></nav>
+  <div id="fin"></div>
+</main>
+
+<div id="scrim"></div>
+<aside id="toc"><h3>Contents</h3><div class="bk" id="tocBk"></div><div id="tocList"></div></aside>
+<section id="set">
+  <div class="row"><span>THEME</span><div class="seg dots"><button data-t="sepia" aria-label="Sepia"></button><button data-t="light" aria-label="Light"></button><button data-t="rose" aria-label="Rose"></button><button data-t="dark" aria-label="Night"></button></div></div>
+  <div class="row"><span>TEXT SIZE</span><div class="seg"><button id="fMinus">A-</button><button id="fPlus">A+</button></div></div>
+  <div class="row"><span>FONT</span><div class="seg" id="fonts"><button data-f="lora">Lora</button><button data-f="georgia">Classic</button><button data-f="sans">Sans</button></div></div>
+  <div class="row"><span>SPACING</span><div class="seg" id="lhs"><button data-l="1.6">Tight</button><button data-l="1.85">Normal</button><button data-l="2.1">Airy</button></div></div>
+</section>
+
+<script src="chapters.js"></script>
+<script src="mir.js"></script>
+<script src="library-data.js"></script>
+<script>
+const PREF_KEY = 'janu_reader_prefs_v1', LAST_KEY = 'janu_last_book_v1', START_KEY = 'janu_started_v1';
+const WORDS = ['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen','Twenty'];
+const FONTS = { lora: "'Lora',Georgia,serif", georgia: "Georgia,'Times New Roman',serif", sans: "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" };
+const $ = id => document.getElementById(id);
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+                set(k, v) { try { localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); } catch (e) {} } };
+
+let bookId = new URLSearchParams(location.search).get('book') || (function () { try { return localStorage.getItem(LAST_KEY); } catch (e) { return null; } })() || 'story';
+const reg = BOOK_REGISTRY[bookId] || BOOK_REGISTRY.story;
+if (!BOOK_REGISTRY[bookId]) bookId = 'story';
+const chs = reg.chapters();
+const prefs = Object.assign({ theme: 'sepia', size: 20, font: 'lora', lh: 1.85 }, store.get(PREF_KEY) || {});
+const st = Object.assign({ ch: 0, pct: 0 }, store.get(reg.key) || {});
+if (st.ch >= chs.length || st.ch < 0) st.ch = 0;
+
+store.set(START_KEY, '1'); store.set(LAST_KEY, bookId);
+$('bkName').textContent = reg.label; $('tocBk').textContent = reg.label;
+document.title = reg.label;
+
+if (!chs.length) {
+  $('opener').innerHTML = '<h2>Book not found</h2>';
+  $('chapter').textContent = 'chapters.js ya mir.js file is folder mein honi chahiye.';
+}
+
+// words per chapter (reading time + overall progress)
+const wc = chs.map(c => c.text.split(/\s+/).length);
+const cum = []; let tot = 0; wc.forEach(w => { cum.push(tot); tot += w; });
+
+function parseTitle(t, i) {
+  let m = t.match(/^(\d+)\.\s*(.+)$/);
+  if (m) return { n: +m[1], title: m[2] };
+  m = t.match(/^chapter\s*(\d+)\s*[:\-–]?\s*(.*)$/i);
+  if (m) return { n: +m[1], title: m[2] };
+  return { n: i + 1, title: t };
+}
+const numWord = n => WORDS[n] || String(n);
+
+function save() { st.scroll = scrollY; store.set(reg.key, { ch: st.ch, pct: st.pct, scroll: Math.round(scrollY) }); }
+
+function render(i, restore) {
+  st.ch = i; const c = chs[i], p = parseTitle(c.title, i);
+  $('opener').innerHTML = '<div class="eyebrow">CHAPTER ' + numWord(p.n).toUpperCase() + '</div>' +
+    '<h2></h2><div class="orn"><i></i>❦<i></i></div>';
+  $('opener').querySelector('h2').textContent = p.title || ('Chapter ' + numWord(p.n));
+  $('opener').style.animation = 'none'; void $('opener').offsetWidth; $('opener').style.animation = '';
+  const art = $('chapter'); art.innerHTML = '';
+  c.text.split(/\n\s*\n/).forEach((t, k) => {
+    const el = document.createElement('p'); el.textContent = t.trim();
+    if (k === 0) el.className = 'first';
+    art.appendChild(el);
+  });
+  const pv = chs[i - 1], nx = chs[i + 1];
+  const nav = (btn, label, ch, idx) => {
+    btn.disabled = !ch; btn.innerHTML = ch ? '<small></small><b></b>' : '';
+    if (ch) { btn.querySelector('small').textContent = label; btn.querySelector('b').textContent = parseTitle(ch.title, idx).title || ch.title; }
+  };
+  nav($('prev'), '← PREVIOUS', pv, i - 1); nav($('next'), 'NEXT →', nx, i + 1);
+  $('fin').classList.toggle('show', !nx);
+  $('fin').innerHTML = '';
+  if (!nx) { $('fin').textContent = reg.end; const a = document.createElement('a'); a.href = 'library.html'; a.textContent = 'Back to the library'; $('fin').appendChild(document.createElement('br')); $('fin').appendChild(a); }
+  document.querySelectorAll('#tocList button').forEach((b, k) => b.classList.toggle('cur', k === i));
+  const max = () => document.documentElement.scrollHeight - innerHeight;
+  scrollTo(0, restore ? (st.pct || 0) * max() : 0);
+  $('bar').classList.remove('hide');
+  update(); save();
+}
+
+function update() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  st.pct = max > 0 ? Math.min(1, scrollY / max) : 1;
+  const overall = tot ? (cum[st.ch] + wc[st.ch] * st.pct) / tot : 0;
+  $('progFill').style.width = (overall * 100) + '%';
+  const left = Math.max(1, Math.round((tot - (cum[st.ch] + wc[st.ch] * st.pct)) / 230));
+  $('stat').textContent = 'Chapter ' + (st.ch + 1) + ' of ' + chs.length + ' · ' + Math.round(overall * 100) + '% · ~' + left + ' min left';
+}
+
+// bar: neeche scroll karo to chhup jaye, upar karo to aa jaye
+let lastY = 0, tick = false, tmr = null;
+addEventListener('scroll', () => {
+  if (!tick) { tick = true; requestAnimationFrame(() => {
+    const y = scrollY;
+    if (y > lastY + 6 && y > 140) $('bar').classList.add('hide');
+    else if (y < lastY - 6 || y < 60) $('bar').classList.remove('hide');
+    lastY = y; update(); tick = false;
+  }); }
+  clearTimeout(tmr); tmr = setTimeout(save, 300);
+}, { passive: true });
+$('chapter').addEventListener('click', () => { if (!getSelection().toString()) $('bar').classList.toggle('hide'); });
+addEventListener('pagehide', save); document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+
+// contents drawer
+chs.forEach((c, i) => {
+  const p = parseTitle(c.title, i), b = document.createElement('button');
+  b.innerHTML = '<i></i><span></span>'; b.querySelector('i').textContent = String(p.n).padStart(2, '0');
+  b.querySelector('span').textContent = p.title || c.title;
+  b.addEventListener('click', () => { closeAll(); render(i, false); });
+  $('tocList').appendChild(b);
+});
+function closeAll() { $('toc').classList.remove('show'); $('set').classList.remove('show'); $('scrim').classList.remove('show'); }
+function openPanel(id) { closeAll(); $(id).classList.add('show'); $('scrim').classList.add('show'); }
+$('tocBtn').onclick = () => { openPanel('toc'); const cur = document.querySelector('#tocList .cur'); if (cur) cur.scrollIntoView({ block: 'center' }); };
+$('setBtn').onclick = () => openPanel('set');
+$('scrim').onclick = closeAll;
+
+// settings
+function applyPrefs() {
+  document.body.dataset.theme = prefs.theme;
+  document.documentElement.style.setProperty('--fs', prefs.size + 'px');
+  document.documentElement.style.setProperty('--lh', prefs.lh);
+  document.documentElement.style.setProperty('--ff', FONTS[prefs.font] || FONTS.lora);
+  document.querySelectorAll('.dots button').forEach(b => b.classList.toggle('on', b.dataset.t === prefs.theme));
+  document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.f === prefs.font));
+  document.querySelectorAll('#lhs button').forEach(b => b.classList.toggle('on', +b.dataset.l === +prefs.lh));
+  store.set(PREF_KEY, prefs);
+}
+function keepPos(fn) { const p = st.pct; fn(); applyPrefs(); requestAnimationFrame(() => { scrollTo(0, p * (document.documentElement.scrollHeight - innerHeight)); update(); }); }
+document.querySelectorAll('.dots button').forEach(b => b.onclick = () => { prefs.theme = b.dataset.t; applyPrefs(); });
+document.querySelectorAll('#fonts button').forEach(b => b.onclick = () => keepPos(() => prefs.font = b.dataset.f));
+document.querySelectorAll('#lhs button').forEach(b => b.onclick = () => keepPos(() => prefs.lh = +b.dataset.l));
+$('fMinus').onclick = () => keepPos(() => prefs.size = Math.max(15, prefs.size - 1));
+$('fPlus').onclick = () => keepPos(() => prefs.size = Math.min(32, prefs.size + 1));
+$('prev').onclick = () => render(st.ch - 1, false);
+$('next').onclick = () => render(st.ch + 1, false);
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeAll();
+  if (e.key === 'ArrowLeft' && st.ch > 0) render(st.ch - 1, false);
+  if (e.key === 'ArrowRight' && st.ch < chs.length - 1) render(st.ch + 1, false);
+});
+
+applyPrefs();
+if (chs.length) render(st.ch, true);
+</script>
+</body>
+</html>
