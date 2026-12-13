@@ -85,7 +85,7 @@ yesBtn.addEventListener("click", () => {
 // Apni Google Apps Script ka .../exec wala URL yahan paste karo
 const SHEET_URL =
   "https://script.google.com/macros/s/AKfycbzZXzF5OqFaeb9-LjXMfkaLtjKmwTGvigXHS5lSFHmq5btobykn9kDxlOymowTP9Ae5PA/exec";
-const MIN_WORDS = 20;
+const MIN_WORDS = 2;
 
 function countWords(t) {
   return t.trim().split(/\s+/).filter(Boolean).length;
